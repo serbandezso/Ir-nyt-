@@ -1,0 +1,2 @@
+# Ir-nyt-
+Élet filozófia.
