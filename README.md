@@ -1,2 +1,2 @@
-# Iranytu
+# Ir-nyt-
 Élet filozófia.
