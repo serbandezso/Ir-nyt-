@@ -1,0 +1,427 @@
+/* ------------------------------
+   IRÁNYTŰ - Alapstílusok
+   Sötét téma arany/fehér színekkel
+------------------------------- */
+
+/* --- Alapbeállítások --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark-bg: #0a0a0a;
+    --dark-card: #141414;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --gold-glow: rgba(201, 168, 76, 0.15);
+    --text-light: #f0f0f0;
+    --text-muted: #a0a0a0;
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --transition: 0.3s ease-in-out;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Általános elemek --- */
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+a:hover {
+    color: var(--gold-light);
+}
+
+.container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* --- Címsorok --- */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+h1 { font-size: 3.2rem; letter-spacing: -0.02em; }
+h2 { font-size: 2.4rem; margin-bottom: 1rem; color: var(--gold); }
+h3 { font-size: 1.6rem; margin-bottom: 0.6rem; color: var(--gold-light); }
+
+/* --- Gombok --- */
+.btn {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all var(--transition);
+    cursor: pointer;
+    background: transparent;
+    color: var(--gold);
+}
+.btn:hover {
+    background: var(--gold);
+    color: var(--dark-bg);
+    box-shadow: 0 0 25px var(--gold-glow);
+}
+.btn-primary {
+    background: var(--gold);
+    color: var(--dark-bg);
+}
+.btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* --- Lábjegyzet --- */
+hr {
+    border: none;
+    border-top: 1px solid #2a2a2a;
+    margin: 60px 0;
+}
+
+/* ------------------------------
+   NAGY FEJLÉC (Hero)
+------------------------------- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--dark-bg);
+    position: relative;
+    overflow: hidden;
+    padding: 40px 0;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background-image: url('images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25;
+    filter: blur(2px);
+    z-index: 0;
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+}
+.hero .logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+    opacity: 0.9;
+}
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 0.2rem;
+    background: linear-gradient(to right, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.hero .subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+.hero .lead {
+    font-size: 1.1rem;
+    max-width: 640px;
+    margin: 20px auto 36px;
+    color: #ccc;
+}
+.hero .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* ------------------------------
+   SZEKCIÓK
+------------------------------- */
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+section:last-of-type {
+    border-bottom: none;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 48px;
+    color: var(--gold-light);
+}
+
+/* --- Miről szól? --- */
+.about-text {
+    font-size: 1.15rem;
+    color: #ddd;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+.about-text strong {
+    color: var(--gold);
+}
+
+/* --- Hat rész --- */
+.parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 12px;
+}
+.part-card {
+    background: var(--dark-card);
+    padding: 28px 20px;
+    border-radius: 16px;
+    border: 1px solid #222;
+    text-align: center;
+    transition: all var(--transition);
+}
+.part-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+.part-card .num {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--gold);
+    opacity: 0.6;
+    font-family: var(--font-serif);
+}
+.part-card h4 {
+    margin: 8px 0 4px;
+    font-size: 1.1rem;
+    color: #fff;
+}
+.part-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* --- Alapgondolatok (Ikonok) --- */
+.icons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 28px;
+    text-align: center;
+}
+.icon-item {
+    background: var(--dark-card);
+    padding: 28px 16px;
+    border-radius: 16px;
+    border: 1px solid #222;
+    transition: border var(--transition);
+}
+.icon-item:hover {
+    border-color: var(--gold);
+}
+.icon-item .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+}
+.icon-item h4 {
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+.icon-item p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* --- Idézet --- */
+blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--gold-light);
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 0;
+    border-top: 2px solid #2a2a2a;
+    border-bottom: 2px solid #2a2a2a;
+}
+blockquote .source {
+    display: block;
+    margin-top: 12px;
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-style: normal;
+}
+
+/* --- Letöltés --- */
+.download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.download-item {
+    background: var(--dark-card);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #222;
+    text-align: center;
+    transition: all var(--transition);
+}
+.download-item:hover {
+    border-color: var(--gold);
+    transform: scale(1.02);
+}
+.download-item .dl-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 8px;
+}
+.download-item a {
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+/* --- Kapcsolat --- */
+.contact-email {
+    text-align: center;
+    font-size: 1.2rem;
+}
+.contact-email a {
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px;
+}
+
+/* --- Lábléc --- */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid #1a1a1a;
+}
+footer a {
+    color: var(--gold);
+}
+
+/* ------------------------------
+   FEJEZET OLDALAK
+------------------------------- */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 40px 0;
+    padding: 20px 0;
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+}
+.chapter-nav a {
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 40px;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+}
+.chapter-nav a:hover {
+    border-color: var(--gold);
+}
+.chapter-nav .prev, .chapter-nav .next {
+    color: var(--text-muted);
+}
+.chapter-nav .prev:hover, .chapter-nav .next:hover {
+    color: var(--gold);
+}
+.chapter-content {
+    padding: 20px 0 60px;
+}
+.chapter-content h1 {
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+    color: var(--gold-light);
+}
+.chapter-content .chapter-meta {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 32px;
+}
+.chapter-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #e0e0e0;
+}
+.chapter-content p:first-of-type {
+    font-size: 1.2rem;
+    color: #fff;
+}
+.chapter-content blockquote {
+    font-size: 1.4rem;
+    margin: 36px 0;
+}
+
+/* ------------------------------
+   MOBILBARÁTSÁG
+------------------------------- */
+@media (max-width: 640px) {
+    .hero h1 { font-size: 2.8rem; }
+    .hero .subtitle { font-size: 1rem; }
+    .hero .lead { font-size: 1rem; }
+    .section-title { font-size: 1.8rem; }
+    blockquote { font-size: 1.3rem; }
+    .chapter-content h1 { font-size: 2.2rem; }
+    .chapter-nav { flex-direction: column; align-items: center; }
+    .btn { width: 100%; text-align: center; }
+}
+
+/* ------------------------------
+   FINOM ANIMÁCIÓK
+------------------------------- */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

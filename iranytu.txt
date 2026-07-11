@@ -1,0 +1,14 @@
+iranytu-web/
+├── index.html
+├── style.css
+├── script.js
+├── fejezetek/
+│   ├── 01.html
+│   ├── 02.html
+│   ├── ...
+│   └── 22.html
+├── pdf/
+│   └── iranytu.pdf
+└── images/
+    ├── hero-bg.jpg (egy gyönyörű csillagos égbolt vagy hegycsúcs)
+    └── logo.png (egy egyszerű, letisztult logó, pl. egy iránytű)
